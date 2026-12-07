@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PNR Status</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="main-container">
+
+        <div class="train-icon">
+            <i class="fa-solid fa-train"></i>
+        </div>
+
+        <h1>PNR Status</h1>
+
+        <p class="subtitle">
+            Enter your PNR number to check train status
+        </p>
+
+        <div class="search-container">
+
+            <div class="input-area">
+                <i class="fa-solid fa-ticket"></i>
+
+                <input
+                    type="text"
+                    id="pnr"
+                    maxlength="10"
+                    inputmode="numeric"
+                    placeholder="Enter PNR"
+                >
+            </div>
+
+            <button onclick="checkPNR()" id="checkBtn">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+
+        </div>
+
+        <p id="message"></p>
+
+        <div id="result" class="result hidden">
+
+            <h2>Train Information</h2>
+
+            <p>Train Name: <span id="trainName"></span></p>
+            <p>Train Number: <span id="trainNumber"></span></p>
+            <p>Journey Date: <span id="journeyDate"></span></p>
+
+            <hr>
+
+            <h2>Journey Details</h2>
+
+            <p>From: <span id="fromStation"></span></p>
+            <p>To: <span id="toStation"></span></p>
+            <p>Departure: <span id="departureTime"></span></p>
+            <p>Arrival: <span id="arrivalTime"></span></p>
+
+            <hr>
+
+            <h2>Station Details</h2>
+
+            <p>Boarding: <span id="boardingStation"></span></p>
+            <p>Deboarding: <span id="deboardingStation"></span></p>
+
+            <hr>
+
+            <h2>Passenger Status</h2>
+
+            <p>Booking: <span id="bookingStatus"></span></p>
+            <p>Current: <span id="currentStatus"></span></p>
+
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
